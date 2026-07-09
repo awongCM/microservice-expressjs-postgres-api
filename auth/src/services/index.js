@@ -1,2 +1,11 @@
-export { getTokenFromEmailAndPassword, registerUser } from "./authService";
-export { getCustomerById } from "./customerService";
+const {
+  getTokenFromEmailAndPassword,
+  registerUser,
+} = require("./authService");
+const { getCustomerById } = require("./customerService");
+
+module.exports = {
+  getTokenFromEmailAndPassword,
+  registerUser,
+  getCustomerById,
+};

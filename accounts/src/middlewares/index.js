@@ -1,1 +1,3 @@
-export { errorHandler } from "./errorHandler";
+const { errorHandler } = require("./errorHandler");
+
+module.exports = { errorHandler };

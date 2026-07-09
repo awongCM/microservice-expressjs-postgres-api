@@ -1,3 +1,13 @@
-export { UnauthorizedAccessException } from "./UnauthorizedAccessException";
-export { AccountAlreadyExistsException } from "./AccountAlreadyExistsException";
-export { AccountNotFoundException } from "./AccountNotFoundException";
+const {
+  UnauthorizedAccessException,
+} = require("./UnauthorizedAccessException");
+const {
+  LoansAlreadyExistsException,
+} = require("./LoansAlreadyExistsException");
+const { LoansNotFoundException } = require("./LoansNotFoundException");
+
+module.exports = {
+  UnauthorizedAccessException,
+  LoansAlreadyExistsException,
+  LoansNotFoundException,
+};

@@ -1,2 +1,4 @@
-export { authHandler } from "./authHandler";
-export { errorHandler } from "./errorHandler";
+const { authHandler } = require("./authHandler");
+const { errorHandler } = require("./errorHandler");
+
+module.exports = { authHandler, errorHandler };

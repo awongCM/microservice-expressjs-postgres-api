@@ -1,5 +1,25 @@
-import { Account } from "./account";
-import { Customer } from "../../../../auth/src/db/models/customer";
+const { connection } = require("../config");
 
-Customer.belongsToMany(Account, { through: "customer_account" });
-Account.belongsToMany(Customer, { through: "customer_account" });
+const { DataTypes } = require("sequelize");
+
+const CustomerAccount = connection.define(
+  "CustomerAccount",
+  {
+    customer_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      primaryKey: true,
+    },
+    account_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      primaryKey: true,
+    },
+  },
+  {
+    tableName: "customer_accounts",
+    timestamps: false,
+  }
+);
+
+module.exports = { CustomerAccount };

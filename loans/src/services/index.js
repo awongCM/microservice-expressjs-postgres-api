@@ -1,1 +1,3 @@
-export { getLoan, registerLoan } from "./loansService";
+const { registerLoan, getLoan, seedLoanTypes } = require("./loanService");
+
+module.exports = { registerLoan, getLoan, seedLoanTypes };

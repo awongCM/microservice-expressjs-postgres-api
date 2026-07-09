@@ -7,6 +7,11 @@ services:
       context: ./database
     env_file:
       - database/.env
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bankadmin -d shared_db_service"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     networks:
       - n1
   gateway:
@@ -16,6 +21,10 @@ services:
     restart: always
     ports:
       - "80:8000"
+    depends_on:
+      - service-auth
+      - service-accounts
+      - service-loans
     networks:
       - n1
   service-auth:
@@ -25,6 +34,9 @@ services:
     restart: always
     env_file:
       - auth/.env
+    depends_on:
+      db-service:
+        condition: service_healthy
     networks:
       - n1
   service-accounts:
@@ -34,6 +46,9 @@ services:
     restart: always
     env_file:
       - accounts/.env
+    depends_on:
+      db-service:
+        condition: service_healthy
     networks:
       - n1
   service-loans:
@@ -43,6 +58,9 @@ services:
     restart: always
     env_file:
       - loans/.env
+    depends_on:
+      db-service:
+        condition: service_healthy
     networks:
       - n1
 

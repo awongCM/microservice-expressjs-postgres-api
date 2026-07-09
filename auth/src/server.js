@@ -1,13 +1,13 @@
 const express = require("express");
 const bodyParser = require("body-parser");
+const { authRoute } = require("./routes");
+const { errorHandler } = require("./middlewares");
 
-// TODO - EJS module setup
-// import { authRoute } from "./routes";
 const app = express();
 
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.raw);
-// app.use(authRoute);
+app.use(authRoute);
+app.use(errorHandler);
 
 module.exports = app;

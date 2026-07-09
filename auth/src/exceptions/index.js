@@ -1,5 +1,17 @@
-export { PasswordNotFoundException } from "./PasswordNotFoundException";
-export { UnauthorizedCustomerException } from "./UnauthorizedCustomerException";
-export { CustomerAlreadyExistsException } from "./CustomerAlreadyExistsException";
-export { CustomerNotFoundException } from "./CustomerNotFoundException";
-export { WrongLoginInfoException } from "./WrongLoginInfoException";
+const { PasswordNotFoundException } = require("./PasswordNotFoundException");
+const {
+  UnauthorizedCustomerException,
+} = require("./UnauthorizedCustomerException");
+const {
+  CustomerAlreadyExistsException,
+} = require("./CustomerAlreadyExistsException");
+const { CustomerNotFoundException } = require("./CustomerNotFoundException");
+const { WrongLoginInfoException } = require("./WrongLoginInfoException");
+
+module.exports = {
+  PasswordNotFoundException,
+  UnauthorizedCustomerException,
+  CustomerAlreadyExistsException,
+  CustomerNotFoundException,
+  WrongLoginInfoException,
+};

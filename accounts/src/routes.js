@@ -1,22 +1,26 @@
-// TODO
-import express from "express";
-import { getAccount, registerAccount } from "./services";
-import { resultCodes } from "./enums";
+const express = require("express");
+const { registerAccount, getAccount } = require("./services");
+const { statusCodes } = require("./enums");
 
 const accountsRoute = express.Router();
 
-accountsRoute.post("/register", async function (req, res, next) {
-  const { name, email, password } = req.body;
-  registerAccount(name, email, password)
-    .then(() => res.status(201).json({ result: resultCodes.SUCCESS }))
+accountsRoute.post("/register", function (req, res, next) {
+  const customerId = req.headers["user-id"];
+  const { accountTypeId, initialBalance } = req.body;
+
+  registerAccount(customerId, accountTypeId, initialBalance)
+    .then((account) =>
+      res.status(201).json({ result: statusCodes.SUCCESS, account })
+    )
     .catch(next);
 });
 
-accountsRoute.get("/:id", async function (req, res, next) {
-  const accountId = req.headers["account-id"];
-  getAccount(accountId, req.params.id)
-    .then(() => res.status(201).json({ result: resultCodes.SUCCESS }))
+accountsRoute.get("/:id", function (req, res, next) {
+  const customerId = req.headers["user-id"];
+
+  getAccount(customerId, req.params.id)
+    .then((account) => res.json({ result: statusCodes.SUCCESS, account }))
     .catch(next);
 });
 
-export { accountsRoute };
+module.exports = { accountsRoute };

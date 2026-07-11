@@ -35,6 +35,16 @@ docker compose up --build
 ./scripts/smoke-test.sh
 ```
 
+4. Run unit tests (optional):
+
+```bash
+cd auth && npm test
+cd ../accounts && npm test
+cd ../loans && npm test
+```
+
+> **Security note:** Change `JWT_SECRET` and database credentials in the `.env` files before any non-local use. Passwords must be at least 8 characters. JWTs expire after 24 hours by default.
+
 ## API examples
 
 All requests go through the gateway at `http://localhost`.

@@ -1,14 +1,16 @@
 const express = require("express");
 const { registerAccount, getAccount } = require("./services");
 const { statusCodes } = require("./enums");
+const { authHandler } = require("./middlewares");
 
 const accountsRoute = express.Router();
 
+accountsRoute.use(authHandler);
+
 accountsRoute.post("/register", function (req, res, next) {
-  const customerId = req.headers["user-id"];
   const { accountTypeId, initialBalance } = req.body;
 
-  registerAccount(customerId, accountTypeId, initialBalance)
+  registerAccount(req.user.id, accountTypeId, initialBalance)
     .then((account) =>
       res.status(201).json({ result: statusCodes.SUCCESS, account })
     )
@@ -16,9 +18,7 @@ accountsRoute.post("/register", function (req, res, next) {
 });
 
 accountsRoute.get("/:id", function (req, res, next) {
-  const customerId = req.headers["user-id"];
-
-  getAccount(customerId, req.params.id)
+  getAccount(req.user.id, req.params.id)
     .then((account) => res.json({ result: statusCodes.SUCCESS, account }))
     .catch(next);
 });

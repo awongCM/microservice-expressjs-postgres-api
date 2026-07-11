@@ -1,9 +1,8 @@
 #! /bin/bash
 set -e
 
-# Shared database for all microservices
-# https://microservices.io/patterns/data/shared-database.html
-psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" <<-EOSQL
-  CREATE DATABASE shared_db_service;
-  GRANT ALL PRIVILEGES ON DATABASE shared_db_service TO "$POSTGRES_USER";
+# POSTGRES_DB in database/.env already creates shared_db_service on first boot.
+# This script is reserved for optional seed data or extensions.
+psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
+  SELECT 'shared_db_service ready';
 EOSQL

@@ -1,32 +1,51 @@
-const { getSaltHashPassword, verifyPassword, getJWTToken } = require("../utils");
+const { hashPassword, verifyPassword, getJWTToken } = require("../utils");
 const {
   CustomerAlreadyExistsException,
   WrongLoginInfoException,
-  PasswordNotFoundException,
+  ValidationException,
 } = require("../exceptions");
 const { Customer } = require("../db/models");
+const { UniqueConstraintError } = require("sequelize");
+
+function validateRegistrationInput(name, email, password) {
+  if (!name || typeof name !== "string" || !name.trim()) {
+    throw new ValidationException("Name is required");
+  }
+  if (!email || typeof email !== "string" || !email.includes("@")) {
+    throw new ValidationException("A valid email is required");
+  }
+  if (!password || typeof password !== "string" || password.length < 8) {
+    throw new ValidationException("Password must be at least 8 characters");
+  }
+}
 
 async function registerUser(name, email, password) {
-  if (!password) {
-    throw new PasswordNotFoundException("Password is required");
-  }
+  validateRegistrationInput(name, email, password);
 
   const existing = await Customer.findOne({ where: { email } });
   if (existing) {
     throw new CustomerAlreadyExistsException("Customer already exists");
   }
 
-  const { passwordHash } = getSaltHashPassword(password);
-  await Customer.create({ name, email, password: passwordHash });
+  const passwordHash = await hashPassword(password);
+
+  try {
+    await Customer.create({ name: name.trim(), email: email.trim(), password: passwordHash });
+  } catch (error) {
+    if (error instanceof UniqueConstraintError) {
+      throw new CustomerAlreadyExistsException("Customer already exists");
+    }
+    throw error;
+  }
 }
 
 async function getTokenFromEmailAndPassword(email, password) {
-  if (!password) {
-    throw new PasswordNotFoundException("Password is required");
+  if (!email || !password) {
+    throw new ValidationException("Email and password are required");
   }
 
   const customer = await Customer.findOne({ where: { email } });
-  if (!customer || !verifyPassword(password, customer.password)) {
+  if (!customer || !(await verifyPassword(password, customer.password))) {
     throw new WrongLoginInfoException("Invalid email or password");
   }
 

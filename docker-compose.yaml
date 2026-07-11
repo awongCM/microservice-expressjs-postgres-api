@@ -1,5 +1,11 @@
 version: '3.1'
 
+x-app-healthcheck: &app-healthcheck
+  interval: 5s
+  timeout: 5s
+  retries: 10
+  start_period: 30s
+
 services:
   db-service:
     container_name: db
@@ -22,9 +28,12 @@ services:
     ports:
       - "80:8000"
     depends_on:
-      - service-auth
-      - service-accounts
-      - service-loans
+      service-auth:
+        condition: service_healthy
+      service-accounts:
+        condition: service_healthy
+      service-loans:
+        condition: service_healthy
     networks:
       - n1
   service-auth:
@@ -37,6 +46,13 @@ services:
     depends_on:
       db-service:
         condition: service_healthy
+    healthcheck:
+      <<: *app-healthcheck
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"require('http').get('http://127.0.0.1:3001/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\"",
+        ]
     networks:
       - n1
   service-accounts:
@@ -49,6 +65,13 @@ services:
     depends_on:
       db-service:
         condition: service_healthy
+    healthcheck:
+      <<: *app-healthcheck
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"require('http').get('http://127.0.0.1:3003/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\"",
+        ]
     networks:
       - n1
   service-loans:
@@ -61,6 +84,13 @@ services:
     depends_on:
       db-service:
         condition: service_healthy
+    healthcheck:
+      <<: *app-healthcheck
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"require('http').get('http://127.0.0.1:3002/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))\"",
+        ]
     networks:
       - n1
 

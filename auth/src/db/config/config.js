@@ -6,7 +6,7 @@ const configs = {
     logging: console.log,
   },
   test: {
-    uri: process.env.TEST_DB_URI ?? "sqlite::memory:",
+    uri: process.env.TEST_DB_URI ?? "sqlite://:memory:",
     logging: false,
   },
   production: {

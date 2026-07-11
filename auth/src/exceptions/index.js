@@ -7,6 +7,7 @@ const {
 } = require("./CustomerAlreadyExistsException");
 const { CustomerNotFoundException } = require("./CustomerNotFoundException");
 const { WrongLoginInfoException } = require("./WrongLoginInfoException");
+const { ValidationException } = require("./ValidationException");
 
 module.exports = {
   PasswordNotFoundException,
@@ -14,4 +15,5 @@ module.exports = {
   CustomerAlreadyExistsException,
   CustomerNotFoundException,
   WrongLoginInfoException,
+  ValidationException,
 };

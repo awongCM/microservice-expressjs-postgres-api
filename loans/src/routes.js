@@ -1,14 +1,16 @@
 const express = require("express");
 const { registerLoan, getLoan } = require("./services");
 const { statusCodes } = require("./enums");
+const { authHandler } = require("./middlewares");
 
 const loansRoute = express.Router();
 
+loansRoute.use(authHandler);
+
 loansRoute.post("/register", function (req, res, next) {
-  const customerId = req.headers["user-id"];
   const { loanTypeId, amount } = req.body;
 
-  registerLoan(customerId, loanTypeId, amount)
+  registerLoan(req.user.id, loanTypeId, amount)
     .then((loan) =>
       res.status(201).json({ result: statusCodes.SUCCESS, loan })
     )
@@ -16,9 +18,7 @@ loansRoute.post("/register", function (req, res, next) {
 });
 
 loansRoute.get("/:id", function (req, res, next) {
-  const customerId = req.headers["user-id"];
-
-  getLoan(customerId, req.params.id)
+  getLoan(req.user.id, req.params.id)
     .then((loan) => res.json({ result: statusCodes.SUCCESS, loan }))
     .catch(next);
 });

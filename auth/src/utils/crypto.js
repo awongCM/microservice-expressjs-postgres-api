@@ -1,32 +1,24 @@
-const crypto = require("crypto");
+const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-const passwordSalt = process.env.JWT_SALT;
+const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "24h";
+const BCRYPT_ROUNDS = 10;
 
-const sha512 = function (password, salt) {
-  const hash = crypto.createHmac("sha512", salt);
-  hash.update(password);
-  const value = hash.digest("hex");
-  return {
-    salt: salt,
-    passwordHash: value,
-  };
-};
+async function hashPassword(password) {
+  return bcrypt.hash(password, BCRYPT_ROUNDS);
+}
 
-const getSaltHashPassword = (password) => {
-  return sha512(password, passwordSalt);
-};
+async function verifyPassword(password, hashedPassword) {
+  return bcrypt.compare(password, hashedPassword);
+}
 
-const verifyPassword = (password, hashedPassword) => {
-  return sha512(password, passwordSalt).passwordHash === hashedPassword;
-};
-
-const getJWTToken = (payload) => {
-  return jwt.sign(payload, passwordSalt, { expiresIn: "2y" });
-};
+function getJWTToken(payload) {
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+}
 
 module.exports = {
-  getSaltHashPassword,
+  hashPassword,
   verifyPassword,
   getJWTToken,
 };

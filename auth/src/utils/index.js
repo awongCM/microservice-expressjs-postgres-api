@@ -1,11 +1,7 @@
-const {
-  getSaltHashPassword,
-  verifyPassword,
-  getJWTToken,
-} = require("./crypto");
+const { hashPassword, verifyPassword, getJWTToken } = require("./crypto");
 
 module.exports = {
-  getSaltHashPassword,
+  hashPassword,
   verifyPassword,
   getJWTToken,
 };

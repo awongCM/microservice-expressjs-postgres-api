@@ -9,11 +9,19 @@ const CustomerLoan = connection.define(
       type: DataTypes.INTEGER,
       allowNull: false,
       primaryKey: true,
+      references: {
+        model: "customers",
+        key: "id",
+      },
     },
     loan_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
       primaryKey: true,
+      references: {
+        model: "loans",
+        key: "id",
+      },
     },
   },
   {

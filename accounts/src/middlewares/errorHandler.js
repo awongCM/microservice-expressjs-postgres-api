@@ -2,11 +2,19 @@ const { statusCodes } = require("../enums");
 
 function errorHandler(err, req, res, next) {
   const status = err.httpStatusCode || 500;
-  res.status(status).json({
+  const response = {
     result: statusCodes.ERROR,
-    message: err.message,
     name: err.name,
-  });
+  };
+
+  if (status >= 500) {
+    console.error(err);
+    response.message = "Internal server error";
+  } else {
+    response.message = err.message;
+  }
+
+  res.status(status).json(response);
 }
 
 module.exports = { errorHandler };

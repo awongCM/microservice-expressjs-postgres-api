@@ -1,1 +1,3 @@
-export { statusCodes } from "./statusCodes";
+const { statusCodes } = require("./statusCodes");
+
+module.exports = { statusCodes };

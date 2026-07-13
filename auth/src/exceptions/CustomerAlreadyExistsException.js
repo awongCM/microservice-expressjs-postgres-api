@@ -1,7 +1,9 @@
-export class CustomerAlreadyExistsException extends Error {
+class CustomerAlreadyExistsException extends Error {
   constructor(message) {
     super(message);
     this.name = "CustomerAlreadyExistsException";
-    this.httpStatusCode = 402;
+    this.httpStatusCode = 409;
   }
 }
+
+module.exports = { CustomerAlreadyExistsException };

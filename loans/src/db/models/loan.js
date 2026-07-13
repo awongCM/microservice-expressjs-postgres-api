@@ -1,49 +1,41 @@
-import { connection } from "../config";
-import { LoanType } from "./loanType";
+const { connection } = require("../config");
 
 const { DataTypes } = require("sequelize");
 
-const modelAttributes = {
-  id: {
-    type: DataTypes.INTEGER,
-    allowNull: false,
-  },
-  amount: {
-    type: DataTypes.DECIMAL(10, 2),
-    allowNull: true,
-    validate: {
-      isDecimal: true,
+const Loan = connection.define(
+  "Loan",
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    amount: {
+      type: DataTypes.DECIMAL(10, 2),
+      allowNull: false,
+    },
+    balance: {
+      type: DataTypes.DECIMAL(10, 2),
+      allowNull: false,
+    },
+    interestRate: {
+      type: DataTypes.FLOAT,
+      allowNull: true,
+      defaultValue: 0,
+    },
+    lastAccessTimeStamp: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
+    loan_type_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
     },
   },
-  balance: {
-    type: DataTypes.DECIMAL(10, 2),
-    allowNull: true,
-    validate: {
-      isDecimal: true,
-    },
-  },
-  interestRate: {
-    type: DataTypes.FLOAT,
-    allowNull: true,
-    validate: {
-      isFloat: true,
-    },
-  },
-  lastAccessTimeStamp: {
-    type: DataTypes.DATE,
-    allowNull: true,
-    validate: {
-      isDate: true,
-      isAfter: "1970-01-01",
-    },
-  },
-};
+  {
+    tableName: "loans",
+  }
+);
 
-const modelOptions = {
-  tableName: "loan",
-};
-
-const Loan = connection.define("Loan", modelAttributes, modelOptions);
-Loan.belongsTo(LoanType, {
-  foreignKey: "loan_type_id",
-});
+module.exports = { Loan };

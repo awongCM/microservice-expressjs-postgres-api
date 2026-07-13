@@ -1,12 +1,11 @@
-// TODO
-import express from "express";
-import {
+const express = require("express");
+const {
   getTokenFromEmailAndPassword,
   getCustomerById,
-  registerCustomer,
-} from "./services";
-import { resultCodes } from "./enums";
-import { authHandler } from "./middlewares";
+  registerUser,
+} = require("./services");
+const { statusCodes } = require("./enums");
+const { authHandler } = require("./middlewares");
 
 const authRoute = express.Router();
 
@@ -17,22 +16,22 @@ authRoute.get("/check-token", authHandler, function (req, res) {
 
 authRoute.get("/me", authHandler, function (req, res, next) {
   getCustomerById(req.user.id)
-    .then((user) => res.json({ result: resultCodes.SUCCESS, user }))
+    .then((user) => res.json({ result: statusCodes.SUCCESS, user }))
     .catch(next);
 });
 
-authRoute.post("/register", async function (req, res, next) {
+authRoute.post("/register", function (req, res, next) {
   const { name, email, password } = req.body;
-  registerCustomer(name, email, password)
-    .then(() => res.status(201).json({ result: resultCodes.SUCCESS }))
+  registerUser(name, email, password)
+    .then(() => res.status(201).json({ result: statusCodes.SUCCESS }))
     .catch(next);
 });
 
-authRoute.post("/login", async function (req, res, next) {
+authRoute.post("/login", function (req, res, next) {
   const { email, password } = req.body;
-  await getTokenFromEmailAndPassword(email, password)
-    .then((data) => res.json({ result: resultCodes.SUCCESS, data }))
+  getTokenFromEmailAndPassword(email, password)
+    .then((data) => res.json({ result: statusCodes.SUCCESS, data }))
     .catch(next);
 });
 
-export { authRoute };
+module.exports = { authRoute };

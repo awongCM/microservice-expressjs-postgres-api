@@ -1,8 +1,15 @@
-import { configs } from "./config";
+const { Sequelize } = require("sequelize");
+const configs = require("./config");
 
-const { Sequelize } = require("sequealize");
+const activeEnv =
+  process.env.ACTIVE_ENV === "prod"
+    ? "production"
+    : process.env.ACTIVE_ENV || "development";
 
-const enabledConfig = configs[process.env?.ACTIVE_ENV];
-export const connection = new Sequelize(enabledConfig.uri, {
+const enabledConfig = configs[activeEnv];
+
+const connection = new Sequelize(enabledConfig.uri, {
   logging: enabledConfig.logging,
 });
+
+module.exports = { connection };

@@ -1,24 +1,24 @@
-import { Loan } from "./loan";
-import { connection } from "../config";
+const { connection } = require("../config");
 
 const { DataTypes } = require("sequelize");
 
-const modelAttributes = {
-  id: {
-    type: DataTypes.INTEGER,
-    allowNull: false,
-    primaryKey: true,
+const LoanType = connection.define(
+  "LoanType",
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    type: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
   },
-  type: {
-    type: DataTypes.STRING,
-    allowNull: false,
-  },
-};
+  {
+    tableName: "loan_types",
+  }
+);
 
-const modelOptions = {
-  tableName: "loan_types",
-};
-
-const LoanType = connection.define("LoanType", modelAttributes, modelOptions);
-
-LoanType.hasOne(Loan);
+module.exports = { LoanType };

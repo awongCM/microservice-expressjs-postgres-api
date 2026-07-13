@@ -1,7 +1,9 @@
-export class LoansAccountAlreadyExistsException extends Error {
+class LoansAlreadyExistsException extends Error {
   constructor(message) {
     super(message);
-    this.name = "LoansAccountAlreadyExistsException";
-    this.httpStatusCode = 402;
+    this.name = "LoansAlreadyExistsException";
+    this.httpStatusCode = 409;
   }
 }
+
+module.exports = { LoansAlreadyExistsException };

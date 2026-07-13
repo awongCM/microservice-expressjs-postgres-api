@@ -1,22 +1,26 @@
-// TODO
-import express from "express";
-import { getLoan, registerLoan } from "./services";
-import { resultCodes } from "./enums";
+const express = require("express");
+const { registerLoan, getLoan } = require("./services");
+const { statusCodes } = require("./enums");
+const { authHandler } = require("./middlewares");
 
-const accountsRoute = express.Router();
+const loansRoute = express.Router();
 
-accountsRoute.post("/register", async function (req, res, next) {
-  const { name, email, password } = req.body;
-  registerLoan(name, email, password)
-    .then(() => res.status(201).json({ result: resultCodes.SUCCESS }))
+loansRoute.use(authHandler);
+
+loansRoute.post("/register", function (req, res, next) {
+  const { loanTypeId, amount } = req.body;
+
+  registerLoan(req.user.id, loanTypeId, amount)
+    .then((loan) =>
+      res.status(201).json({ result: statusCodes.SUCCESS, loan })
+    )
     .catch(next);
 });
 
-accountsRoute.get("/:id", async function (req, res, next) {
-  const loanId = req.headers["loan-id"];
-  getLoan(loanId, req.params.id)
-    .then(() => res.status(201).json({ result: resultCodes.SUCCESS }))
+loansRoute.get("/:id", function (req, res, next) {
+  getLoan(req.user.id, req.params.id)
+    .then((loan) => res.json({ result: statusCodes.SUCCESS, loan }))
     .catch(next);
 });
 
-export { accountsRoute };
+module.exports = { loansRoute };

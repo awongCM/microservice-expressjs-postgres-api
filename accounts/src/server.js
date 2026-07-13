@@ -1,13 +1,15 @@
 const express = require("express");
-// TODO - EJS module setup
-// import { accountsRoute } from "./routes";
 const bodyParser = require("body-parser");
+const { accountsRoute } = require("./routes");
+const { errorHandler } = require("./middlewares");
+const { healthHandler } = require("./utils/health");
 
 const app = express();
 
+app.get("/health", healthHandler);
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
-app.use(bodyParser.raw);
-// app.use(accountsRoute);
+app.use(accountsRoute);
+app.use(errorHandler);
 
 module.exports = app;

@@ -1,1 +1,3 @@
-export { Customer } from "./customer";
+const { Customer } = require("./customer");
+
+module.exports = { Customer };

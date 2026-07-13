@@ -1,5 +1,33 @@
-import { Loan } from "./loan";
-import { Customer } from "../../../../auth/src/db/models/customer";
+const { connection } = require("../config");
 
-Customer.belongsToMany(Loan, { through: "customer_loan" });
-Loan.belongsToMany(Customer, { through: "customer_loan" });
+const { DataTypes } = require("sequelize");
+
+const CustomerLoan = connection.define(
+  "CustomerLoan",
+  {
+    customer_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      primaryKey: true,
+      references: {
+        model: "customers",
+        key: "id",
+      },
+    },
+    loan_id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      primaryKey: true,
+      references: {
+        model: "loans",
+        key: "id",
+      },
+    },
+  },
+  {
+    tableName: "customer_loans",
+    timestamps: false,
+  }
+);
+
+module.exports = { CustomerLoan };

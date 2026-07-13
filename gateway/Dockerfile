@@ -1,2 +1,3 @@
 FROM nginx:1.18
-COPY src/nginx.conf /etc/nginx/conf.d/nginx.conf
+RUN rm -f /etc/nginx/conf.d/default.conf
+COPY src/nginx.conf /etc/nginx/conf.d/default.conf

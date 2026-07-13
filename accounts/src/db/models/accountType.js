@@ -1,28 +1,24 @@
-import { Account } from ".";
-import { connection } from "../config";
+const { connection } = require("../config");
 
 const { DataTypes } = require("sequelize");
 
-const modelAttributes = {
-  id: {
-    type: DataTypes.INTEGER,
-    allowNull: false,
-    primaryKey: true,
-  },
-  type: {
-    type: DataTypes.STRING,
-    allowNull: false,
-  },
-};
-
-const modelOptions = {
-  tableName: "account_types",
-};
-
 const AccountType = connection.define(
   "AccountType",
-  modelAttributes,
-  modelOptions
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    type: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+  },
+  {
+    tableName: "account_types",
+  }
 );
 
-AccountType.hasOne(Account);
+module.exports = { AccountType };
